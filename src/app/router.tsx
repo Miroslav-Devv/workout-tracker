@@ -1,0 +1,37 @@
+import { createBrowserRouter } from "react-router";
+import AppLayout from "../components/layout/AppLayout";
+import NotFoundPage from "../pages/NotFoundPage";
+import WorkoutsPage from "../pages/WorkoutsPage";
+import WorkoutFormPage from "../pages/WorkoutFormPage";
+import ExercisePage from "../pages/ExercisePage";
+import LoginPage from "../pages/LoginPage";
+
+export const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    path: "/",
+    errorElement: <NotFoundPage />,
+    children: [
+      {
+        element: <WorkoutsPage />,
+        path: "/",
+      },
+      {
+        element: <WorkoutFormPage />,
+        path: "/workouts/new",
+      },
+      {
+        element: <ExercisePage />,
+        path: "/exercises/:id",
+      },
+      {
+        element: <LoginPage />,
+        path: "/login",
+      },
+      {
+        element: <NotFoundPage />,
+        path: "*",
+      },
+    ],
+  },
+]);
