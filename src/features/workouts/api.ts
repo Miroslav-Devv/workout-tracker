@@ -34,7 +34,7 @@ export const updateWorkout = (updatedWorkout: Workout) => {
     return item;
   });
 
-  saveToStorage("workouts", [updatedWorkouts]);
+  saveToStorage("workouts", updatedWorkouts);
 };
 
 export const deleteWorkout = (id: string) => {
@@ -43,5 +43,5 @@ export const deleteWorkout = (id: string) => {
     return item.id !== id;
   });
 
-  saveToStorage("workouts", [filteredWorkouts]);
+  saveToStorage("workouts", filteredWorkouts);
 };
