@@ -15,7 +15,6 @@ export const useWorkouts = () => {
       return getWorkouts();
     },
   });
-  console.log(mutation.data);
 
   return mutation;
 };
@@ -27,7 +26,6 @@ export const useWorkout = (id: string) => {
       return getWorkout(id) ?? null;
     },
   });
-  console.log(mutation.data);
 
   return mutation;
 };
