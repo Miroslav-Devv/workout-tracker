@@ -5,6 +5,7 @@ import WorkoutsPage from "../pages/WorkoutsPage";
 import WorkoutFormPage from "../pages/WorkoutFormPage";
 import ExercisePage from "../pages/ExercisePage";
 import LoginPage from "../pages/LoginPage";
+import WorkoutPage from "../pages/WorkoutPage";
 
 export const router = createBrowserRouter([
   {
@@ -20,6 +21,7 @@ export const router = createBrowserRouter([
         element: <WorkoutFormPage />,
         path: "/workouts/new",
       },
+      { path: "/workouts/:id", element: <WorkoutPage /> },
       {
         element: <ExercisePage />,
         path: "/exercises/:id",

@@ -9,25 +9,25 @@ import {
 } from "./api";
 
 export const useWorkouts = () => {
-  const mutation = useQuery({
+  const query = useQuery({
     queryKey: ["workouts"],
     queryFn: () => {
       return getWorkouts();
     },
   });
 
-  return mutation;
+  return query;
 };
 
 export const useWorkout = (id: string) => {
-  const mutation = useQuery({
+  const query = useQuery({
     queryKey: ["workouts", id],
     queryFn: () => {
       return getWorkout(id) ?? null;
     },
   });
 
-  return mutation;
+  return query;
 };
 
 export const useCreateWorkout = () => {
