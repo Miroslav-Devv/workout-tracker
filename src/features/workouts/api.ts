@@ -6,13 +6,13 @@ export const getWorkouts = (): Workout[] => {
   return data;
 };
 
-export const getWorkout = (id: string): Workout | undefined => {
+export const getWorkout = (id: string): Workout | null => {
   const workouts = getWorkouts();
   const workout = workouts.find((item) => {
     return item.id === id;
   });
 
-  return workout;
+  return workout ?? null;
 };
 
 export const setNewWorkout = (workout: Workout) => {
