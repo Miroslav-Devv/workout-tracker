@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import WorkoutCard from "../features/workouts/components/WorkoutCard";
 import { useWorkouts } from "../features/workouts/hooks";
-import TestAddCard from "../features/workouts/components/TestAddCard";
 
 function WorkoutsPage() {
   const workouts = useWorkouts();
@@ -26,7 +25,6 @@ function WorkoutsPage() {
     return (
       <div className="mx-auto w-full max-w-2xl p-4">
         <h1 className="text-3xl">No workouts yet</h1>
-        <TestAddCard />
       </div>
     );
   }
@@ -46,7 +44,6 @@ function WorkoutsPage() {
           return <WorkoutCard key={workout.id} workout={workout} />;
         })}
       </div>
-      <TestAddCard />
     </div>
   );
 }

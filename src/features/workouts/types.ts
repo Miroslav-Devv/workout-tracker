@@ -12,6 +12,5 @@ export type WorkoutSet = {
 
 export type WorkoutExercise = {
   exerciseId: string;
-  name: string;
   sets: WorkoutSet[];
 };
