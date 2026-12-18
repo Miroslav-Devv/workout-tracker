@@ -1,8 +1,14 @@
-import { useParams } from "react-router";
+import { Link } from "react-router";
+import WorkoutShowcase from "../features/workouts/components/WorkoutShowcase";
 
 function WorkoutPage() {
-  const { id } = useParams<{ id: string }>();
-  return <h1>Workout {id}</h1>;
+  return (
+    <div className="mx-auto w-full max-w-2xl">
+      <Link to="/">Back</Link>
+
+      <WorkoutShowcase />
+    </div>
+  );
 }
 
 export default WorkoutPage;

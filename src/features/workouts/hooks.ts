@@ -19,7 +19,11 @@ export const useWorkouts = () => {
   return query;
 };
 
-export const useWorkout = (id: string) => {
+export const useWorkout = (id: string | undefined) => {
+  if (!id) {
+    throw new Error("Workout id is undefined");
+  }
+
   const query = useQuery({
     queryKey: ["workouts", id],
     queryFn: () => {
