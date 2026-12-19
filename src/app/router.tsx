@@ -23,9 +23,14 @@ export const router = createBrowserRouter([
       },
       { path: "/workouts/:id", element: <WorkoutPage /> },
       {
+        element: <WorkoutFormPage />,
+        path: "/workouts/:id/edit",
+      },
+      {
         element: <ExercisePage />,
         path: "/exercises/:id",
       },
+
       {
         element: <LoginPage />,
         path: "/login",

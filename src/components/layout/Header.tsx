@@ -2,8 +2,10 @@ import { Link } from "react-router";
 
 function Header() {
   return (
-    <div className="flex h-17 bg-blue-300 justify-between">
-      <h2>Logo</h2>
+    <div className="flex h-17 justify-between bg-blue-300">
+      <Link className="hover:underline" to="/">
+        Logo
+      </Link>
       <div className="flex gap-2">
         <Link className="hover:underline" to="/workouts/new">
           Create workout

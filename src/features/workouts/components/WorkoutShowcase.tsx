@@ -38,6 +38,10 @@ function WorkoutShowcase() {
     }
   };
 
+  const handleEdit = () => {
+    navigate(`/workouts/${workout.id}/edit`);
+  };
+
   const date = Intl.DateTimeFormat("en", {
     day: "numeric",
     month: "short",
@@ -75,6 +79,9 @@ function WorkoutShowcase() {
       </ul>
       <button onClick={handleDelete} disabled={isPending}>
         Delete
+      </button>
+      <button onClick={handleEdit} className="block">
+        Edit
       </button>
       {isError && <h2>{error?.message}</h2>}
     </div>

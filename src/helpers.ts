@@ -9,6 +9,8 @@ export const loadFromStorage = <T>(key: string, fallback: T): T => {
 };
 
 export const saveToStorage = (key: string, data: unknown) => {
+  console.log(data);
+
   try {
     localStorage.setItem(key, JSON.stringify(data));
   } catch {

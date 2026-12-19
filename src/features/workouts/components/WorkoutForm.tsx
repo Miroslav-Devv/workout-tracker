@@ -5,30 +5,31 @@ import type { WorkoutFormSchema } from "../schemas";
 import { workoutSchema } from "../schemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Input from "../../../components/ui/Input";
-import { useCreateWorkout } from "../hooks";
+import { useCreateWorkout, useUpdateWorkout } from "../hooks";
 import { useNavigate } from "react-router";
 
-function WorkoutForm() {
+type Props = {
+  id?: string | undefined;
+  defaultValues: WorkoutFormSchema;
+};
+
+function WorkoutForm({ id, defaultValues }: Props) {
   const navigate = useNavigate();
-  const { mutate: create, isError, isPending } = useCreateWorkout();
+  const {
+    mutate: create,
+    isError: isCreateError,
+    isPending: isCreatePending,
+  } = useCreateWorkout();
+
+  const {
+    mutate: update,
+    isError: isUpdateError,
+    isPending: isUpdatePending,
+  } = useUpdateWorkout();
 
   const methods = useForm<WorkoutFormSchema>({
     resolver: zodResolver(workoutSchema),
-    defaultValues: {
-      name: "",
-      date: "",
-      exercises: [
-        {
-          exerciseId: "bench-press",
-          sets: [
-            {
-              weight: 1,
-              reps: 1,
-            },
-          ],
-        },
-      ],
-    },
+    defaultValues: defaultValues,
   });
 
   const {
@@ -37,13 +38,27 @@ function WorkoutForm() {
     formState: { errors },
   } = methods;
 
-  const onSubmit: SubmitHandler<WorkoutFormSchema> = (data) => {
+  const onSubmit: SubmitHandler<WorkoutFormSchema> = (submitData) => {
+    if (id) {
+      update(
+        {
+          ...submitData,
+          id: id,
+        },
+        {
+          onSuccess() {
+            navigate(`/workouts/${id}`);
+          },
+        },
+      );
+      return;
+    }
     create(
       {
         id: crypto.randomUUID(),
-        name: data.name,
-        date: data.date,
-        exercises: data.exercises,
+        name: submitData.name,
+        date: submitData.date,
+        exercises: submitData.exercises,
       },
       {
         onSuccess() {
@@ -54,6 +69,9 @@ function WorkoutForm() {
   };
 
   const onCancel = () => {
+    if (id) {
+      navigate(`/workouts/${id}`);
+    }
     navigate("/");
   };
 
@@ -73,11 +91,15 @@ function WorkoutForm() {
         <button type="button" className="bg-red-400" onClick={onCancel}>
           Cancel
         </button>
-        <button type="submit" className="bg-green-400" disabled={isPending}>
+        <button
+          type="submit"
+          className="bg-green-400"
+          disabled={isCreatePending || isUpdatePending}
+        >
           Save
         </button>
 
-        {isError && (
+        {(isCreateError || isUpdateError) && (
           <h2 className="text-2xl text-red-700">Could not save your workout</h2>
         )}
       </form>

@@ -6,7 +6,7 @@ export const getWorkouts = (): Workout[] => {
   return data;
 };
 
-export const getWorkout = (id: string): Workout | null => {
+export const getWorkout = (id: string | undefined): Workout | null => {
   const workouts = getWorkouts();
   const workout = workouts.find((item) => {
     return item.id === id;
@@ -37,7 +37,7 @@ export const updateWorkout = (updatedWorkout: Workout) => {
   saveToStorage("workouts", updatedWorkouts);
 };
 
-export const deleteWorkout = (id: string) => {
+export const deleteWorkout = (id: string | undefined) => {
   const workouts = getWorkouts();
   const filteredWorkouts = workouts.filter((item) => {
     return item.id !== id;
