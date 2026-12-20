@@ -40,7 +40,7 @@ function WorkoutFormPage() {
     <div>
       <h1>{data ? "Edit workout" : "New workout"}</h1>
 
-      <WorkoutForm id={id} defaultValues={defaultValues} />
+      <WorkoutForm key={id ?? "new"} id={id} defaultValues={defaultValues} />
     </div>
   );
 }
