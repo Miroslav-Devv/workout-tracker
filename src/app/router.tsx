@@ -6,6 +6,7 @@ import WorkoutFormPage from "../pages/WorkoutFormPage";
 import ExercisePage from "../pages/ExercisePage";
 import LoginPage from "../pages/LoginPage";
 import WorkoutPage from "../pages/WorkoutPage";
+import ProtectedRoute from "../components/layout/ProtectedRoute";
 
 export const router = createBrowserRouter([
   {
@@ -14,21 +15,26 @@ export const router = createBrowserRouter([
     errorElement: <NotFoundPage />,
     children: [
       {
-        element: <WorkoutsPage />,
-        path: "/",
-      },
-      {
-        element: <WorkoutFormPage />,
-        path: "/workouts/new",
-      },
-      { path: "/workouts/:id", element: <WorkoutPage /> },
-      {
-        element: <WorkoutFormPage />,
-        path: "/workouts/:id/edit",
-      },
-      {
-        element: <ExercisePage />,
-        path: "/exercises/:id",
+        element: <ProtectedRoute />,
+        children: [
+          {
+            element: <WorkoutsPage />,
+            path: "/",
+          },
+          {
+            element: <WorkoutFormPage />,
+            path: "/workouts/new",
+          },
+          { path: "/workouts/:id", element: <WorkoutPage /> },
+          {
+            element: <WorkoutFormPage />,
+            path: "/workouts/:id/edit",
+          },
+          {
+            element: <ExercisePage />,
+            path: "/exercises/:id",
+          },
+        ],
       },
 
       {

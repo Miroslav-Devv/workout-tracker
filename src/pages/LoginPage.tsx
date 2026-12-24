@@ -1,5 +1,11 @@
+import LoginForm from "../features/auth/LoginForm";
+
 function LoginPage() {
-  return <div>LoginPage</div>;
+  return (
+    <div>
+      <LoginForm />
+    </div>
+  );
 }
 
 export default LoginPage;
