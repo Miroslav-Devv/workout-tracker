@@ -1,9 +1,9 @@
 import { Link } from "react-router";
-import { useSignOut, useUser } from "../../features/auth/hooks";
+import { useSignOut } from "../../features/auth/hooks";
+import { useAuthContext } from "../../features/auth/AuthContext";
 
 function Header() {
-  const { user } = useUser();
-
+  const { user } = useAuthContext();
   const { mutate: signOut, isPending } = useSignOut();
 
   return (

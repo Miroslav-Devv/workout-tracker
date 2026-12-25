@@ -1,9 +1,9 @@
 import { Navigate } from "react-router";
-import { useUser } from "../../features/auth/hooks";
 import { Outlet } from "react-router";
+import { useAuthContext } from "../../features/auth/AuthContext";
 
 function ProtectedRoute() {
-  const { user, isLoading } = useUser();
+  const { user, isLoading } = useAuthContext();
 
   if (isLoading) {
     return <h1>Loading...</h1>;

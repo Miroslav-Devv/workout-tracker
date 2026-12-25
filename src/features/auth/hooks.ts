@@ -63,7 +63,7 @@ export const useSignOut = () => {
   return mutation;
 };
 
-export const useUser = () => {
+export const useAuthSubscription = () => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 

@@ -1,10 +1,10 @@
 import { Outlet } from "react-router";
 import Header from "./Header";
-import { useUser } from "../../features/auth/hooks";
 import { AuthContext } from "../../features/auth/AuthContext";
+import { useAuthSubscription } from "../../features/auth/hooks";
 
 function AppLayout() {
-  const { user, isLoading } = useUser();
+  const { user, isLoading } = useAuthSubscription();
 
   return (
     <div>

@@ -2,11 +2,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { loginSchema, type LoginFormSchema } from "./schemas";
 import Input from "../../components/ui/Input";
-import { useSignIn, useSignUp, useUser } from "./hooks";
+import { useSignIn, useSignUp } from "./hooks";
 import { Navigate } from "react-router";
+import { useAuthContext } from "./AuthContext";
 
 function LoginForm() {
-  const { user, isLoading } = useUser();
+  const { user, isLoading } = useAuthContext();
 
   const {
     mutate: signUp,
