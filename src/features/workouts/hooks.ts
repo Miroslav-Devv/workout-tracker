@@ -20,10 +20,6 @@ export const useWorkouts = () => {
 };
 
 export const useWorkout = (id: string | undefined) => {
-  // if (!id) {
-  //   throw new Error("Workout id is undefined or null");
-  // }
-
   const query = useQuery({
     queryKey: ["workouts", id],
     queryFn: () => {

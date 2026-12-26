@@ -1,4 +1,5 @@
 import type { Workout } from "./types";
+import type { WorkoutRow } from "./dbTypes";
 
 export const getTotalVolume = (workout: Workout) => {
   const totalVolume = workout.exercises.reduce((acc, exercise) => {
@@ -18,4 +19,26 @@ export const getSets = (workout: Workout) => {
   }, 0);
 
   return setsAmount;
+};
+
+export const mapWorkout = (row: WorkoutRow): Workout => {
+  return {
+    id: row.id,
+    name: row.name,
+    date: row.date,
+    exercises: [...row.workout_exercises]
+      .sort((a, b) => a.position - b.position)
+      .map((ex) => ({
+        exerciseId: ex.exercise_id,
+        sets: [...ex.sets]
+          .sort((a, b) => a.position - b.position)
+          .map((s) => ({ weight: s.weight, reps: s.reps })),
+      })),
+  };
+};
+
+export const isUuid = (value: string) => {
+  return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+    value,
+  );
 };
