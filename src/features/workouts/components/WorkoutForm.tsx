@@ -55,7 +55,6 @@ function WorkoutForm({ id, defaultValues }: Props) {
     }
     create(
       {
-        id: crypto.randomUUID(),
         name: submitData.name,
         date: submitData.date,
         exercises: submitData.exercises,
