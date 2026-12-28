@@ -34,7 +34,7 @@ export const useCreateWorkout = () => {
   const queryClient = useQueryClient();
 
   const mutation = useMutation({
-    mutationFn: async (workout: Workout) => {
+    mutationFn: async (workout: Omit<Workout, "id">) => {
       return setNewWorkout(workout);
     },
     onSuccess: () => {
