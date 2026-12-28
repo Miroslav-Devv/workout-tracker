@@ -17,7 +17,7 @@ export const getWorkouts = async (): Promise<Workout[]> => {
 
 export const getWorkout = async (
   id: string | undefined,
-): Promise<Workout | null | undefined> => {
+): Promise<Workout | null> => {
   if (!id || !isUuid(id)) {
     return null;
   }
@@ -39,6 +39,49 @@ export const getWorkout = async (
   }
 };
 
+const insertExercisesAndSets = async (
+  workout: Omit<Workout, "id">,
+  workoutId: string,
+) => {
+  const { data: insertedExercises, error: exercisesError } = await supabase
+    .from("workout_exercises")
+    .insert(
+      workout.exercises.map((ex, i) => {
+        return {
+          workout_id: workoutId,
+          exercise_id: ex.exerciseId,
+          position: i,
+        };
+      }),
+    )
+    .select();
+
+  if (exercisesError) {
+    throw new Error(exercisesError.message);
+  }
+
+  if (!insertedExercises) {
+    throw new Error("В упражнении нет айди ");
+  }
+
+  const setsToInsert = workout.exercises.flatMap((ex, i1) => {
+    return ex.sets.map((set, i2) => {
+      return {
+        workout_exercise_id: insertedExercises[i1].id,
+        weight: set.weight,
+        reps: set.reps,
+        position: i2,
+      };
+    });
+  });
+
+  const { error: setsError } = await supabase.from("sets").insert(setsToInsert);
+
+  if (setsError) {
+    throw new Error(setsError.message);
+  }
+};
+
 export const setNewWorkout = async (workout: Omit<Workout, "id">) => {
   const { data: createdWorkout, error: workoutError } = await supabase
     .from("workouts")
@@ -54,64 +97,31 @@ export const setNewWorkout = async (workout: Omit<Workout, "id">) => {
     throw new Error("В созданой тренеровке в базе нету айди");
   }
 
-  const { data: createdExs, error: exError } = await supabase
-    .from("workout_exercises")
-    .insert(
-      workout.exercises.map((ex, i) => {
-        return {
-          workout_id: createdWorkout.id,
-          exercise_id: ex.exerciseId,
-          position: i,
-        };
-      }),
-    )
-    .select();
-
-  if (exError) {
-    throw new Error(exError.message);
-  }
-
-  if (!createdExs) {
-    throw new Error("В упражнении нет айди ");
-  }
-  const setsToInsert = workout.exercises.flatMap((ex, i1) => {
-    return ex.sets.map((set, i2) => {
-      return {
-        workout_exercise_id: createdExs[i1].id,
-        weight: set.weight,
-        reps: set.reps,
-        position: i2,
-      };
-    });
-  });
-
-  const { data: createdSets, error: setsError } = await supabase
-    .from("sets")
-    .insert(setsToInsert)
-    .select();
-
-  if (setsError) {
-    throw new Error(setsError.message);
-  }
+  await insertExercisesAndSets(workout, createdWorkout.id);
 };
 
-//Needs to be rewrited to supabase calls
+export const updateWorkout = async (workout: Workout) => {
+  const { data: updatedWorkout, error: updatedError } = await supabase
+    .from("workouts")
+    .update({ name: workout.name, date: workout.date })
+    .select()
+    .eq("id", workout.id)
+    .single();
 
-export const updateWorkout = (updatedWorkout: Workout) => {
-  // const workouts = getWorkouts();
+  if (updatedError) {
+    throw new Error(updatedError.message);
+  }
 
-  // if (!workouts.some((item) => item.id === updatedWorkout.id)) {
-  //   throw new Error("Workout not found");
-  // }
+  const { error: deleteError } = await supabase
+    .from("workout_exercises")
+    .delete()
+    .eq("workout_id", workout.id);
 
-  // const updatedWorkouts = workouts.map((item) => {
-  //   if (item.id === updatedWorkout.id) {
-  //     return updatedWorkout;
-  //   }
-  //   return item;
-  // });
+  if (deleteError) {
+    throw new Error(deleteError.message);
+  }
 
-  // saveToStorage("workouts", updatedWorkouts);
+  await insertExercisesAndSets(workout, updatedWorkout.id);
 };
 
 export const deleteWorkout = async (id: string): Promise<null> => {
