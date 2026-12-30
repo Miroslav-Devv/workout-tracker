@@ -42,3 +42,12 @@ export const isUuid = (value: string) => {
     value,
   );
 };
+
+export const formatDate = (workoutDate: string) => {
+  const date = Intl.DateTimeFormat("en", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(workoutDate));
+  return date;
+};

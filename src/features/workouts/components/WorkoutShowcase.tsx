@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { useDeleteWorkout, useWorkout } from "../hooks";
 import { getTotalVolume } from "../utils";
 import { data } from "../../exercises/data";
@@ -58,11 +58,11 @@ function WorkoutShowcase() {
         {workout.exercises.map((exercise, i) => {
           return (
             <li className="mb-2 bg-amber-100" key={i}>
-              <h2>
+              <Link to={`/exercises/${exercise.exerciseId}`}>
                 {data.find((dataExercise) => {
                   return exercise.exerciseId === dataExercise.id;
                 })?.name ?? "Unknown exercise"}
-              </h2>
+              </Link>
               <ul>
                 {exercise.sets.map((set: WorkoutSet, i) => {
                   return (
