@@ -100,28 +100,19 @@ export const setNewWorkout = async (workout: Omit<Workout, "id">) => {
   await insertExercisesAndSets(workout, createdWorkout.id);
 };
 
-export const updateWorkout = async (workout: Workout) => {
-  const { data: updatedWorkout, error: updatedError } = await supabase
-    .from("workouts")
-    .update({ name: workout.name, date: workout.date })
-    .select()
-    .eq("id", workout.id)
-    .single();
+export const updateWorkout = async (workout: Workout): Promise<Workout> => {
+  const { error: updateError } = await supabase.rpc("update_workout", {
+    p_workout_id: workout.id,
+    p_name: workout.name,
+    p_date: workout.date,
+    p_exercises: workout.exercises,
+  });
 
-  if (updatedError) {
-    throw new Error(updatedError.message);
+  if (updateError) {
+    throw new Error(updateError.message);
   }
 
-  const { error: deleteError } = await supabase
-    .from("workout_exercises")
-    .delete()
-    .eq("workout_id", workout.id);
-
-  if (deleteError) {
-    throw new Error(deleteError.message);
-  }
-
-  await insertExercisesAndSets(workout, updatedWorkout.id);
+  return workout;
 };
 
 export const deleteWorkout = async (id: string): Promise<null> => {

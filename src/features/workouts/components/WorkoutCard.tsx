@@ -9,7 +9,6 @@ type Props = {
 function WorkoutCard({ workout }: Props) {
   const setsAmount = getSets(workout);
   const totalVolume = getTotalVolume(workout);
-  console.log(workout.date);
 
   const date = Intl.DateTimeFormat("en", {
     day: "numeric",
